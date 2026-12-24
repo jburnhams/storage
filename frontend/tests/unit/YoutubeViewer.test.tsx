@@ -347,7 +347,7 @@ describe('YoutubeViewer', () => {
             render(<YoutubeViewer />);
             fireEvent.click(screen.getByText('Channels'));
 
-            await waitFor(() => screen.getByText('Test Channel 1'));
+            await waitFor(() => screen.getAllByText('Test Channel 1'));
 
             const checkboxes = screen.getAllByRole('checkbox');
 
