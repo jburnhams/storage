@@ -30,7 +30,7 @@ jobs:
         run: npm run test:coverage:integration
       - if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
         name: Upload coverage reports
-        uses: codecov/codecov-action@v4
+        uses: codecov/codecov-action@v7
         with:
           files: ./coverage/lcov.info
           flags: integration
