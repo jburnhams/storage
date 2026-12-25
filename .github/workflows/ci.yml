@@ -23,11 +23,12 @@ jobs:
           node-version: 26.x
           cache: npm
       - run: npm ci
-      - run: npm run build
+      - id: setup
+        run: npm run build
       - run: npm run test:coverage:unit
-      - if: ${{ !cancelled() }}
+      - if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
         run: npm run test:coverage:integration
-      - if: ${{ !cancelled() }}
+      - if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
         name: Upload coverage reports
         uses: codecov/codecov-action@v4
         with:
