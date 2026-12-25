@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { createMiniflareInstance, seedTestData } from './setup';
 import type { Miniflare } from 'miniflare';
-import { Response } from 'undici';
+import { Response } from "miniflare";
 
 describe('Session Authentication via Query Parameter', () => {
   let mf: Miniflare;
