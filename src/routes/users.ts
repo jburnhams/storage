@@ -264,6 +264,8 @@ const promoteAdminRoute = createRoute({
 });
 
 // POST /api/users (admin)
+const MultipartUserSchema = z.looseObject({});
+
 const createUserRoute = createRoute({
   method: 'post',
   path: '/api/users',
@@ -275,6 +277,10 @@ const createUserRoute = createRoute({
       content: {
         'application/json': {
           schema: CreateUserRequestSchema,
+        },
+        // Also sent as a form with a profile picture; the handler reads it itself.
+        'multipart/form-data': {
+          schema: MultipartUserSchema,
         },
       },
     },
@@ -328,6 +334,10 @@ const updateUserRoute = createRoute({
       content: {
         'application/json': {
           schema: UpdateUserRequestSchema,
+        },
+        // Also sent as a form with a profile picture; the handler reads it itself.
+        'multipart/form-data': {
+          schema: MultipartUserSchema,
         },
       },
     },

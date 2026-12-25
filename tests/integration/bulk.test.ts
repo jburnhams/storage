@@ -2,7 +2,7 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { Miniflare } from "miniflare";
 import { createMiniflareInstance, seedTestData, bundleWorker } from "./setup";
 import { rmSync } from "fs";
-import { FormData } from "undici"; // Explicitly use undici FormData if needed, but fetch normally handles it
+import { FormData } from "miniflare"; // Explicitly use undici FormData if needed, but fetch normally handles it
 
 describe("Bulk Operations Integration", () => {
     let mf: Miniflare;

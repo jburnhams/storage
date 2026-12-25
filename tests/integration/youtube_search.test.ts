@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { createMiniflareInstance, seedTestData, bundleWorker } from './setup';
 import { Miniflare } from 'miniflare';
-import { Response } from 'undici';
+import { Response } from "miniflare";
 
 describe('YouTube Search Integration', () => {
   let mf: Miniflare;
